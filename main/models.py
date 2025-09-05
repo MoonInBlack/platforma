@@ -82,9 +82,3 @@ class Category(models.Model):
         return reverse("category", kwargs={"cat_slug": self.slug})
 
 
-
-class PostImage(models.Model):
-    post = models.ForeignKey(
-        Post, on_delete=models.CASCADE, verbose_name="Фото"
-    )
-    photo = models.ImageField(upload_to="images/%Y/%m/%d/")
